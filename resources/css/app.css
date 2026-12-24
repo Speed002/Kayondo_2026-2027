@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme
+ * ------------------------------------------------------------------
+ * Surfaces:  bg-app-gradient (page) > bg-light-blue / bg-brand-800 (cards)
+ *            > bg-nav-blue / bg-brand-700 (navigation, buttons, inputs)
+ * Accent:    sky-600 buttons, sky-400 icons/links
+ * Status:    emerald = success, rose = danger/errors, amber = warning
+ * Text:      white headings, gray-200 body, gray-400 hints
+ */
+@layer base {
+    html {
+        @apply bg-brand-950;
+    }
+
+    body {
+        @apply min-h-screen bg-app-gradient bg-no-repeat bg-fixed font-sans text-gray-200 antialiased;
+    }
+
+    /* Default look for inputs; any utility class on an input can override it */
+    input:where(:not([type='checkbox']):not([type='radio']):not([type='file'])),
+    select,
+    textarea {
+        @apply rounded-lg border border-slate-600 bg-brand-700 text-gray-100 placeholder:text-gray-500
+               focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 focus:outline-none;
+    }
+
+    ::selection {
+        @apply bg-sky-600 text-white;
+    }
+}
+
+@layer components {
+    /* App shell */
+    .nav-item {
+        @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white;
+    }
+    .nav-item-active {
+        @apply bg-sky-500/10 text-white before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-sky-400;
+    }
+    .menu-item {
+        @apply flex items-center gap-3 px-4 py-2 text-left text-sm text-gray-300 transition;
+    }
+    .page-header {
+        @apply flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between;
+    }
+    .page-title {
+        @apply text-2xl font-bold tracking-tight text-white;
+    }
+    .page-subtitle {
+        @apply mt-1 text-sm text-gray-400;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+    .badge-sky { @apply badge bg-sky-500/15 text-sky-300 ring-1 ring-inset ring-sky-500/20; }
+    .badge-emerald { @apply badge bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-500/20; }
+    .badge-gray { @apply badge bg-white/5 text-gray-300 ring-1 ring-inset ring-white/10; }
+
+    /* Panels */
+    .card {
+        @apply rounded-2xl border border-white/5 bg-light-blue/90 shadow-xl shadow-brand-950/40;
+    }
+    .card-header {
+        @apply flex items-center justify-between gap-3 border-b border-white/5 px-5 py-4;
+    }
+    .card-title {
+        @apply text-sm font-semibold text-white;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition
+               disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply btn bg-sky-600 text-white shadow-md shadow-sky-900/30 hover:bg-sky-500;
+    }
+    .btn-secondary {
+        @apply btn bg-nav-blue text-gray-300 hover:bg-transparent-dark hover:text-white;
+    }
+    .btn-success {
+        @apply btn bg-emerald-600 text-white hover:bg-emerald-500;
+    }
+    .btn-danger {
+        @apply btn bg-rose-600 text-white hover:bg-rose-500;
+    }
+    .link-danger {
+        @apply inline-flex items-center gap-2 text-sm text-rose-400 transition hover:text-rose-300;
+    }
+
+    /* Forms */
+    .form-label {
+        @apply text-sm tracking-wide text-gray-300;
+    }
+    .form-input {
+        @apply w-full rounded-xl border border-slate-600 bg-nav-blue px-4 py-3 text-sm text-white
+               placeholder:text-gray-500 transition focus:border-sky-500 focus:ring-1 focus:ring-sky-500/30;
+    }
+    .form-error {
+        @apply mt-1 text-xs text-rose-400;
+    }
+
+    /* Inline-edit rows on the client pages */
+    .field-input {
+        @apply flex-1 rounded-md border border-slate-600 bg-brand-700 px-2 py-1 text-sm text-white
+               focus:border-sky-500 focus:ring-sky-500/30;
+    }
+    .edit-button {
+        /* always visible on touch screens, appears on hover on desktop */
+        @apply transition md:opacity-0 md:group-hover:opacity-100;
+    }
+}
